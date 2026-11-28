@@ -2,13 +2,13 @@
 
 ## Overview
 
-Bunpro MCP is a local, read-only Model Context Protocol server. An MCP host starts the process over stdio, supplies a Bunpro bearer token through the environment, and invokes tools that query Bunpro's unofficial frontend API.
+Bunpro MCP is a local, read-only Model Context Protocol server. An MCP host starts the process over stdio, supplies a Bunpro API token through the environment, and invokes tools that query Bunpro's unofficial frontend API.
 
 ```mermaid
 flowchart LR
     H[MCP host] <-->|MCP over stdio| S[createServer]
     S -->|validated arguments| C[BunproClient]
-    C -->|HTTPS + Bearer token| B[api.bunpro.jp]
+    C -->|HTTPS + API token| B[api.bunpro.jp]
     B -->|JSON| C
     C -->|JSON or error| S
     S -->|text content / isError| H
@@ -57,14 +57,14 @@ Most outputs preserve Bunpro's upstream JSON. Search and last-session responses 
 
 | Setting | Required | Purpose |
 | --- | --- | --- |
-| `BUNPRO_API_TOKEN` | Yes | Bearer token sent to the Bunpro frontend API. |
+| `BUNPRO_API_TOKEN` | Yes | API token from Bunpro **Settings → API**, sent as `Token token="…"` with the `dangerously_authenticate_using_api_token=true` query flag. |
 | `BUNPRO_API_BASE_URL` | No | Override of `https://api.bunpro.jp/api/frontend`, primarily for tests. |
 
 The only runtime services are the MCP host and Bunpro. No database, cache, telemetry, resource handlers, prompt handlers, OAuth flow, or write operations are implemented.
 
 ## Architectural choices
 
-- **Local stdio:** keeps the bearer token on the user's machine. A public hosted service needs a separate authentication and token-storage design.
+- **Local stdio:** keeps the API token on the user's machine. A public hosted service needs a separate authentication and token-storage design.
 - **One tool per action:** explicit schemas are easy for hosts to discover. Reassess if the API surface grows substantially beyond the current 21 tools.
 - **Read-only scope:** every tool is annotated read-only and uses observed read endpoints.
 - **Pass-through responses:** avoids duplicate Bunpro models, but most output shapes can change with the frontend API.

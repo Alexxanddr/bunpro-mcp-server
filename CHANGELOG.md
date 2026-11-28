@@ -4,6 +4,8 @@ All notable changes will be documented here. The project follows [Semantic Versi
 
 ## [Unreleased]
 
+- Updated authentication to Bunpro's current integration scheme: `Authorization: Token token="…"` plus the `dangerously_authenticate_using_api_token=true` query flag, replacing the retired `Bearer` frontend-token header.
+
 ## [0.3.0] - 2026-10-22
 
 - Added `get_weak_items` to rank both grammar and vocabulary using study count and historical accuracy.

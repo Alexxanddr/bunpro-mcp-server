@@ -50,6 +50,10 @@ export class BunproClient {
     options: { query?: Record<string, string | number | undefined>; body?: unknown } = {},
   ): Promise<unknown> {
     const url = new URL(`${this.baseUrl}${path}`);
+    // Bunpro switched the integration auth from the `Bearer <frontend_api_token>`
+    // header to the experimental `Token token="<API token>"` format plus this
+    // query flag. See the bunpro-community-api reference.
+    url.searchParams.set('dangerously_authenticate_using_api_token', 'true');
     for (const [name, value] of Object.entries(options.query ?? {})) {
       if (value !== undefined) url.searchParams.set(name, String(value));
     }
@@ -57,7 +61,7 @@ export class BunproClient {
     const response = await fetch(url, {
       method: options.body === undefined ? 'GET' : 'POST',
       headers: {
-        Authorization: `Bearer ${this.token}`,
+        Authorization: `Token token="${this.token}"`,
         Accept: 'application/json',
         ...(options.body === undefined ? {} : { 'Content-Type': 'application/json' }),
       },

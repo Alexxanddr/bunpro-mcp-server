@@ -40,4 +40,4 @@ For a verified read-only endpoint, optionally run `npm run test:live` using an a
 
 ## Issues and security
 
-Include reproducible steps, Node version, MCP host, and sanitized errors in normal bug reports. Do not include bearer tokens or personal Bunpro data. Report vulnerabilities using [SECURITY.md](SECURITY.md), not a public issue.
+Include reproducible steps, Node version, MCP host, and sanitized errors in normal bug reports. Do not include API tokens or personal Bunpro data. Report vulnerabilities using [SECURITY.md](SECURITY.md), not a public issue.

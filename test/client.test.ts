@@ -2,11 +2,14 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { BunproClient } from '../src/client.js';
 
-test('sends bearer authentication and query parameters', async () => {
+test('sends API-token authentication and query parameters', async () => {
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async (input, init) => {
-    assert.equal(String(input), 'https://example.test/reviews?page=2');
-    assert.equal(new Headers(init?.headers).get('authorization'), 'Bearer secret');
+    assert.equal(
+      String(input),
+      'https://example.test/reviews?dangerously_authenticate_using_api_token=true&page=2',
+    );
+    assert.equal(new Headers(init?.headers).get('authorization'), 'Token token="secret"');
     return new Response(JSON.stringify({ ok: true }));
   };
 
@@ -37,7 +40,7 @@ test('reports API errors without exposing the token', async () => {
 test('search uses the current endpoint and returns compact limited results', async () => {
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async (input, init) => {
-    assert.equal(String(input), 'https://example.test/search/reviewables_v1_1');
+    assert.equal(String(input), 'https://example.test/search/reviewables_v1_1?dangerously_authenticate_using_api_token=true');
     assert.deepEqual(JSON.parse(String(init?.body)), {
       query: '日本語',
       options: {
@@ -111,8 +114,8 @@ test('weak items include paginated grammar and vocab ranked by estimated misses'
     };
     assert.equal(result.grammar[0]?.title, 'g1');
     assert.equal(result.vocab[0]?.title, 'v2');
-    assert.ok(requests.includes('?level=beginner&reviewable_type=Grammar&page=2'));
-    assert.ok(requests.includes('?level=beginner&reviewable_type=Vocab&page=2'));
+    assert.ok(requests.includes('?dangerously_authenticate_using_api_token=true&level=beginner&reviewable_type=Grammar&page=2'));
+    assert.ok(requests.includes('?dangerously_authenticate_using_api_token=true&level=beginner&reviewable_type=Vocab&page=2'));
   } finally {
     globalThis.fetch = originalFetch;
   }

@@ -2,11 +2,11 @@
 
 ## Trust boundaries
 
-The MCP host, this local process, and Bunpro are separate trust boundaries. Tool arguments are untrusted, Bunpro responses are external data, and the bearer token grants access to private account data.
+The MCP host, this local process, and Bunpro are separate trust boundaries. Tool arguments are untrusted, Bunpro responses are external data, and the API token grants access to private account data.
 
 ## Authentication and configuration
 
-`BUNPRO_API_TOKEN` is read at startup and sent only in the `Authorization: Bearer …` header to the configured API base URL. The project has no login, refresh, storage, or token-rotation mechanism. `BUNPRO_API_BASE_URL` should only point to a trusted service because it receives the token.
+`BUNPRO_API_TOKEN` is read at startup and sent in the `Authorization: Token token="…"` header with the `dangerously_authenticate_using_api_token=true` query flag required by Bunpro's experimental integration workaround. The project has no login, refresh, storage, or token-rotation mechanism. `BUNPRO_API_BASE_URL` should only point to a trusted service because it receives the token.
 
 - Configure the token in the MCP host's secret/environment settings.
 - Keep local `.env` files untracked and restrict their filesystem permissions.
@@ -28,7 +28,7 @@ Dependencies are locked by `package-lock.json`. CI installs with `npm ci`, runs 
 | Risk | Mitigation |
 | --- | --- |
 | Unofficial API changes | Unit/contract tests and opt-in live endpoint tests. |
-| Bearer token exposure | Environment-only configuration, ignored `.env`, no token logging. |
+| API token exposure | Environment-only configuration, ignored `.env`, no token logging. |
 | Custom base URL receives token | Use `BUNPRO_API_BASE_URL` only for trusted test/deployment targets. |
 | Personal data reaches a host/model | Read-only scope and no local persistence; users secure their chosen host. |
 | Unexpected upstream behavior | Only observed read operations are exposed; live tests remain non-mutating. |

@@ -53,7 +53,7 @@ test('activity, quiz and last session use the endpoints observed in Bunpro', asy
   globalThis.fetch = async (input) => {
     const url = String(input);
     requests.push(url);
-    if (url.endsWith('/user_stats/base_stats')) {
+    if (url.includes('/user_stats/base_stats')) {
       return new Response(JSON.stringify({ facts: { last_session: 87 } }));
     }
     return new Response(JSON.stringify({ ok: true }));
@@ -68,9 +68,9 @@ test('activity, quiz and last session use the endpoints observed in Bunpro', asy
     await client.callTool({ name: 'get_quiz_questions', arguments: {} });
     const last = await client.callTool({ name: 'get_last_session', arguments: {} });
     assert.deepEqual(requests, [
-      'https://example.test/user_stats/activity_hourly',
-      'https://example.test/reviews/quiz_index',
-      'https://example.test/user_stats/base_stats',
+      'https://example.test/user_stats/activity_hourly?dangerously_authenticate_using_api_token=true',
+      'https://example.test/reviews/quiz_index?dangerously_authenticate_using_api_token=true',
+      'https://example.test/user_stats/base_stats?dangerously_authenticate_using_api_token=true',
     ]);
     assert.match((last.content[0] as { text: string }).text, /"last_session": 87/);
   } finally {

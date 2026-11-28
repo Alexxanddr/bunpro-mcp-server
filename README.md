@@ -16,18 +16,17 @@ The server exposes no account-changing, review-submission, or deletion tools.
 
 ## Requirements
 
-- A Bunpro account and a current frontend bearer token.
+- A Bunpro account and your current API token from **Settings → API**.
 - Node.js 22 or newer when running from source or through `npx`.
 - An MCP client that supports local stdio servers.
 
 ## Get your Bunpro token
 
 1. Sign in to Bunpro in your browser.
-2. Open the browser developer tools and select **Network**.
-3. Select a request to `https://api.bunpro.jp/api/frontend/...`.
-4. Copy the `Authorization` request header value without the `Bearer ` prefix.
+2. Open **Settings → API** and copy the API token shown there.
+3. Treat this token like a password. Do not commit it, paste it into issues, or expose it in screenshots.
 
-Treat this token like a password. Do not commit it, paste it into issues, or expose it in screenshots.
+The server sends the token in the `Authorization: Token token="…"` header with the `dangerously_authenticate_using_api_token=true` query flag that Bunpro's experimental integration workaround requires. The previous `Bearer` frontend token scheme no longer authenticates.
 
 ## Configure an MCP client
 
@@ -112,7 +111,7 @@ Exact inputs, outputs, defaults, and errors are in [MCP contracts](docs/MCP_CONT
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `BUNPRO_API_TOKEN` | Yes | Frontend bearer token without the `Bearer ` prefix. |
+| `BUNPRO_API_TOKEN` | Yes | API token from **Settings → API** (no `Bearer` prefix). |
 | `BUNPRO_API_BASE_URL` | No | API override mainly for tests. It receives the token; use only a trusted URL. |
 
 ## Development
@@ -135,7 +134,7 @@ The live suite is read-only and `.env` is ignored. See [Testing](docs/TESTING.md
 ## Troubleshooting
 
 - **`BUNPRO_API_TOKEN is required`:** provide it in the MCP client configuration and restart the client.
-- **`Bunpro API 401` or `403`:** obtain a fresh token and omit the `Bearer ` prefix.
+- **`Bunpro API 401` or `403`:** obtain a fresh API token from **Settings → API** and restart the client.
 - **Tool list did not change after rebuilding:** restart the MCP client.
 - **`404` or `5xx` from Bunpro:** the unofficial endpoint may have changed; run live tests and open a sanitized issue.
 - **No output when launched in a terminal:** expected; stdio is waiting for an MCP host.
@@ -152,7 +151,7 @@ The npm package is published as [`bunpro-mcp-server`](https://www.npmjs.com/pack
 
 Releases use Semantic Versioning and GitHub Releases. The release tag must match `v<package version>`; GitHub Actions then tests, publishes through tokenless npm Trusted Publishing, and registers the same version in the official MCP Registry. See [Publishing](docs/PUBLISHING.md).
 
-A future hosted streamable-HTTP server could reduce installation friction, but it first needs secure per-user authentication and token storage. Local stdio keeps the current bearer token on the user's machine.
+A future hosted streamable-HTTP server could reduce installation friction, but it first needs secure per-user authentication and token storage. Local stdio keeps the current API token on the user's machine.
 
 ## Security, contributions, and license
 

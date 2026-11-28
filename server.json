@@ -19,7 +19,7 @@
       "environmentVariables": [
         {
           "name": "BUNPRO_API_TOKEN",
-          "description": "Bunpro frontend bearer token without the Bearer prefix.",
+          "description": "Bunpro API token from Settings → API, sent as Token token=\"...\" with the experimental query flag.",
           "isRequired": true,
           "isSecret": true,
           "format": "string"
